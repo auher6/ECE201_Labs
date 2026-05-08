@@ -1,0 +1,19 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+
+ENTITY MUX4to1 IS
+	PORT(
+			U	:IN	STD_LOGIC;
+			V	:IN	STD_LOGIC;
+			W	:IN	STD_LOGIC;
+			X	:IN	STD_LOGIC;
+			S	:IN	STD_LOGIC_VECTOR(1 DOWNTO 0);
+			M	:OUT	STD_LOGIC
+		);
+	END MUX4to1;
+	
+	ARCHITECTURE dataflow OF MUX4to1 IS
+	BEGIN
+		M<=(NOT(S(1))AND(NOT(S(0)))AND(U))OR(NOT(S(1))AND(S(0))AND(V))OR(S(1)AND
+		(NOT(S(0)))AND(W))OR(S(1)AND(S(0))AND(X));
+	END dataflow;

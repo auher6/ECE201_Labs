@@ -1,0 +1,18 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity RPS IS
+	PORT(A	:IN	STD_LOGIC_VECTOR(1 DOWNTO 0);
+			B	:IN	STD_LOGIC_VECTOR(1 DOWNTO 0);
+			WA	:OUT	STD_LOGIC;
+			WB	:OUT	STD_LOGIC;
+			E	:OUT	STD_LOGIC
+		);
+	END RPS;
+
+	ARCHITECTURE comb OF RPS IS
+	BEGIN
+		E <= ((NOT(A(1)))AND NOT(A(0)))OR((NOT(B(1)))AND NOT(B(1)));
+		WA <= ((NOT(A(1)))AND(NOT(B(1)AND B(0))))OR(NOT(A(0))AND(B(1)))OR(A(1)AND(A(0))AND(B(0)));
+		WB<= (A(1)AND(NOT(B(0))))OR(A(0)AND(B(1))AND(B(0)))OR((NOT(B(1)))AND(NOT(A(1))OR(NOT(A(0)))));
+	END COMB;
